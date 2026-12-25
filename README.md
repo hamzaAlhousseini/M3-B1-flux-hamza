@@ -5,7 +5,7 @@
 ## Structure
 
 ```
-docker-compose.yml      # PostgreSQL ; le service MongoDB est à ajouter (tâche 4)
+docker-compose.yml      # PostgreSQL et MongoDB, accessibles localement
 .env.example            # à copier en .env
 db/init/                # schéma et réservations, chargés au premier démarrage
 data/flux/              # les trois exports : VoyaNote (JSON), StayScore (JSON Lines), questionnaires (un JSON par hôtel)
@@ -43,7 +43,7 @@ Vérification : la première cellule du notebook affiche le nombre d'enregistrem
 
 ## Pièges connus
 
-- **Port 27017 déjà pris** : un MongoDB est peut-être installé sur le poste. Publier le conteneur sur un autre port (par exemple 27018) et adapter `MONGO_URL`.
+- **Port 27018 déjà pris** : un MongoDB est peut-être installé sur le poste. Publier le conteneur sur un autre port local et adapter `MONGO_URL`.
 - **`127.0.0.1` plutôt que `localhost`** dans les URL, pour éviter le passage par l'IPv6 sous Windows.
 - **Mot de passe PostgreSQL modifié** après le premier démarrage : `docker compose down -v` puis `docker compose up -d`.
 

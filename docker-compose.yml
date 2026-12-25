@@ -14,6 +14,19 @@ services:
       timeout: 5s
       retries: 20
 
-  
+  mongo:
+    image: mongo:7.0.3
+    ports:
+      - "127.0.0.1:27018:27017"   # accessible uniquement depuis le poste
+    volumes:
+      # Schéma et réservations chargés au PREMIER démarrage (la même base qu'en M2-B1)
+      - ./db/init-mongo:/docker-entrypoint-initdb.d:ro
+      - mongodata:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval \"db.adminCommand({ ping: 1 }).ok\" | grep -q 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 volumes:
   pgdata:
+  mongodata:
