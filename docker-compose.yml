@@ -3,7 +3,7 @@ services:
     image: postgres:16-alpine
     env_file: .env
     ports:
-      - "5433:5432"   # 5433 sur le poste : évite le conflit avec un PostgreSQL local
+      - "127.0.0.1:5434:5432"   # Port local dédié pour éviter le PostgreSQL installé sur le poste
     volumes:
       # Schéma et réservations chargés au PREMIER démarrage (la même base qu'en M2-B1)
       - ./db/init:/docker-entrypoint-initdb.d:ro

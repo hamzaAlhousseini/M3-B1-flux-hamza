@@ -48,3 +48,23 @@ CREATE TABLE reservations (
     reservation_status_date DATE,
     arrival_date DATE NOT NULL
 );
+
+CREATE TABLE avis (
+    avis_id TEXT PRIMARY KEY,
+    hotel_id INTEGER NOT NULL REFERENCES hotels(hotel_id),
+    reservation_id INTEGER REFERENCES reservations(reservation_id),
+    source TEXT NOT NULL,
+    source_id TEXT NOT NULL,
+    date TIMESTAMP,
+    note DOUBLE PRECISION,
+    echelle DOUBLE PRECISION,
+    titre TEXT,
+    texte TEXT,
+    reservation_ref TEXT,
+    langue TEXT,
+    type_voyageur TEXT,
+    recommandation TEXT
+);
+
+CREATE INDEX idx_avis_hotel_id ON avis(hotel_id);
+CREATE INDEX idx_avis_reservation_id ON avis(reservation_id);

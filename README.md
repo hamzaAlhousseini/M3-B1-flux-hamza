@@ -44,6 +44,7 @@ Vérification : la première cellule du notebook affiche le nombre d'enregistrem
 ## Pièges connus
 
 - **Port 27018 déjà pris** : un MongoDB est peut-être installé sur le poste. Publier le conteneur sur un autre port local et adapter `MONGO_URL`.
+- **Connexion PostgreSQL refusée sur le port hôte** : le port local 5434 est réservé au conteneur (5432 dans le conteneur). `DATABASE_URL` doit utiliser `127.0.0.1:5434`; si le port publié change, adapter `.env` puis relancer `docker compose up -d db`.
 - **`127.0.0.1` plutôt que `localhost`** dans les URL, pour éviter le passage par l'IPv6 sous Windows.
 - **Mot de passe PostgreSQL modifié** après le premier démarrage : `docker compose down -v` puis `docker compose up -d`.
 
